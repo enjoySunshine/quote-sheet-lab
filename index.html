@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:,">
+    <title>外壳报价单 · 五行几何测量</title>
+    <link rel="stylesheet" href="web/styles.css">
+  </head>
+  <body>
+    <main class="quote-page">
+      <header class="quote-header">
+        <p class="eyebrow">柜台报价 · 几何测量单</p>
+        <h1>外壳与配套几何件报价单</h1>
+        <p class="lede">
+          一页五行，按顺序列出外壳、球、平面矩形、同单合并行和挪开后的外壳。
+          每行并排给出面积、体积，以及横坐标、纵坐标、高度的六个端点；球行另列质心三个数。
+        </p>
+      </header>
+
+      <section class="toolbar" aria-label="最后一行外壳位置控制">
+        <div class="toolbar-copy">
+          <h2>最后一行：挪开的外壳</h2>
+          <p id="move-status" class="move-status" aria-live="polite">
+            第五行当前按沿横坐标挪开 10 量取。
+          </p>
+        </div>
+        <div class="toolbar-actions">
+          <button id="move-away-button" class="button button--primary" type="button">挪开</button>
+          <button id="move-origin-button" class="button" type="button">点回原点</button>
+        </div>
+      </section>
+
+      <div class="table-scroll">
+        <table class="quote-table" id="quote-table">
+          <caption class="sr-only">
+            报价单共五行。每一行包含面积、体积和两端六个端点；第二行球还包含质心三个数。
+          </caption>
+          <thead>
+            <tr>
+              <th rowspan="2" scope="col">行 / 模型</th>
+              <th rowspan="2" scope="col">面积</th>
+              <th rowspan="2" scope="col">体积</th>
+              <th class="group-header" colspan="3" scope="colgroup">两端（六个端点）</th>
+              <th rowspan="2" scope="col">质心三个数</th>
+            </tr>
+            <tr>
+              <th scope="col">横坐标</th>
+              <th scope="col">纵坐标</th>
+              <th scope="col">高度</th>
+            </tr>
+          </thead>
+          <tbody id="quote-rows"></tbody>
+        </table>
+      </div>
+
+      <p id="render-error" class="error" role="alert" hidden></p>
+
+      <footer class="quote-footer">
+        <p>
+          核对口径：分开量取外壳、球和矩形，与写在同一张报价单上的合并行使用同一套测量结果；
+          挪开的外壳不进入第四行，只单独更新第五行。
+        </p>
+        <p>
+          点击“挪开”或“点回原点”时，仅重新量取并更新最后一行的端点；第一行、第二行、第三行和第四行保持不变。
+        </p>
+        <div class="signature-row">
+          <span>测量内核：@jscad/modeling</span>
+          <span>核对人：____________　客户确认：____________</span>
+        </div>
+      </footer>
+    </main>
+
+    <script src="assets/quote-sheet.bundle.js" defer></script>
+  </body>
+</html>

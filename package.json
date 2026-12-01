@@ -5,7 +5,9 @@
   "description": "",
   "scripts": {
     "test": "npm test --workspaces --if-present",
-    "lint": "standardx 'packages/**/*.js'"
+    "lint": "standardx 'packages/**/*.js'",
+    "build:quote": "browserify web/quote-sheet.js -o assets/quote-sheet.bundle.js",
+    "verify:quote": "node scripts/verify-quote.js"
   },
   "license": "MIT",
   "workspaces": [
